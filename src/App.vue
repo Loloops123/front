@@ -5,7 +5,6 @@ import SidebarMenu from '@/components/Sidebar/SidebarMenu.vue'
 </script>
 
 <template>
-  <!--123-->
   <main
     class="mx-auto grid min-h-dvh grid-cols-1 grid-rows-[auto_1fr] lg:grid-cols-[250px_1fr] lg:grid-rows-1"
   >
