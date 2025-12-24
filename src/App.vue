@@ -1,25 +1,13 @@
 <script setup lang="ts">
+import { VueDraggable } from 'vue-draggable-plus'
+
 import AppButton from '@/components/AppButton.vue'
 import TaskCard from '@/components/TaskCard.vue'
-import type { Task } from '@/types/Task.ts'
+import { useKanbanStore } from '@/stores/useKanbanStore.ts'
 import { useTheme } from '@/use/useTheme.ts'
 
 const { isDark, toggleTheme } = useTheme()
-
-const columns = [
-  {
-    title: 'To Do',
-    tasks: [{ id: 1, title: 'Настроить Vite + Tailwind', tag: 'Dev' } as Task],
-  },
-  {
-    title: 'In Progress',
-    tasks: [{ id: 2, title: 'Дизайн карточки', tag: 'Design' } as Task],
-  },
-  {
-    title: 'Done',
-    tasks: [{ id: 3, title: 'Подготовить кофе', tag: 'Marketing' } as Task],
-  },
-]
+const store = useKanbanStore()
 </script>
 
 <template>
@@ -28,7 +16,7 @@ const columns = [
   >
     <!--Header-->
     <header
-      class="sticky top-0 z-10 border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800"
+      class="sticky top-0 z-10 border-b border-gray-200 bg-white transition-colors duration-300 dark:border-gray-700 dark:bg-gray-800"
     >
       <div
         class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
@@ -88,11 +76,10 @@ const columns = [
     <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
         <div
-          v-for="col in columns"
-          :key="col.title"
+          v-for="col in store.columns"
+          :key="col.id"
           class="flex flex-col gap-4"
         >
-          <!--title-->
           <div class="flex items-center justify-between px-1">
             <h2 class="font-semibold text-gray-700 dark:text-gray-200">
               {{ col.title }}
@@ -103,19 +90,28 @@ const columns = [
               {{ col.tasks.length }}
             </span>
           </div>
-          <!--tasks-->
-          <div class="flex flex-col gap-3">
-            <TaskCard
+
+          <VueDraggable
+            v-model="col.tasks"
+            :animation="250"
+            group="tasks"
+            ghost-class="ghost"
+            class="flex min-h-[150px] flex-col gap-3 pb-10"
+          >
+            <div
               v-for="task in col.tasks"
               :key="task.id"
-              :task="task"
-            />
-            <button
-              class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 p-3 text-gray-500 transition-colors hover:border-indigo-400 hover:text-indigo-600 dark:border-gray-700 dark:text-gray-400 dark:hover:text-indigo-400"
+              class="cursor-move"
             >
-              <span>+ Add</span>
-            </button>
-          </div>
+              <TaskCard :task="task" />
+            </div>
+          </VueDraggable>
+
+          <button
+            class="flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 p-3 text-gray-500 transition-colors hover:border-indigo-400 hover:text-indigo-600 dark:border-gray-700 dark:text-gray-400 dark:hover:text-indigo-400"
+          >
+            <span>+ Добавить</span>
+          </button>
         </div>
       </div>
     </main>

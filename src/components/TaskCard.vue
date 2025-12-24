@@ -25,7 +25,7 @@ const getTagColor = (tag: string) => {
 
 <template>
   <div
-    class="group cursor-pointer rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
+    class="group cursor-pointer rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
   >
     <div class="mb-2 flex items-start justify-between">
       <span
