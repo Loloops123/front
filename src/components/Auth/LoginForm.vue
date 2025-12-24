@@ -9,10 +9,10 @@ const loginDisabled = computed(() => {
 })
 
 const handleSubmit = () => {
-  console.info({
+  /* console.info({
     email: email.value,
     password: password.value,
-  })
+  }) */
 }
 </script>
 
